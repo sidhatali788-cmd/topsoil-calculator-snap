@@ -1,0 +1,19 @@
+#!/bin/sh
+# topsoil-calculator: calculate topsoil volume and bags.
+# Online calculator: https://topsoilcalconline.com/
+if [ "$#" -eq 3 ]; then
+  awk -v length="$1" -v width="$2" -v depth="$3" 'BEGIN {
+    cu_ft = length * width * (depth / 12);
+    cu_yd = cu_ft / 27;
+    bags = int(cu_ft / 0.75);
+    if (bags * 0.75 < cu_ft) bags++;
+    printf "Topsoil needed: %.2f cubic feet (%.2f cubic yards)\n", cu_ft, cu_yd;
+    printf "Bags (0.75 cu ft each): %d\n", bags;
+  }'
+else
+  echo "Topsoil Calculator - calculate topsoil volume and bags"
+  echo "Usage: topsoil-calculator <length-ft> <width-ft> <depth-inches>"
+  echo "Example: topsoil-calculator 10 10 4"
+  echo "Online calculator: https://topsoilcalconline.com/"
+  echo "Related tool - sheet metal gauge to mm: https://gaugetomillimeters.com/sheet-metal-gauge-to-mm/"
+fi
