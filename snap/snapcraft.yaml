@@ -1,0 +1,26 @@
+name: topsoil-calculator
+base: core22
+version: '1.0.0'
+summary: Calculate topsoil volume and bags
+description: |
+  Calculate topsoil volume and bags for your garden or landscaping project.
+
+  Online calculator: https://topsoilcalconline.com/
+
+  Related tool - sheet metal gauge to mm: https://gaugetomillimeters.com/sheet-metal-gauge-to-mm/
+grade: stable
+confinement: strict
+
+apps:
+  topsoil-calculator:
+    command: bin/topsoil
+
+parts:
+  topsoil:
+    plugin: dump
+    source: .
+    stage:
+      - bin/topsoil
+    override-build: |
+      craftctl default
+      chmod +x "$CRAFT_PART_INSTALL/bin/topsoil"
